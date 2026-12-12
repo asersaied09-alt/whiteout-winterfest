@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#193e38" />
+    <title>Whiteout · Winter preparedness simulator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#experiment">Skip to experiment</a>
+    <header>
+      <div class="mast">
+        <a class="brand" href="#experiment"
+          ><span aria-hidden="true">❄︎</span> Whiteout</a
+        >
+        <nav aria-label="Main">
+          <a href="#experiment">Experiment</a><a href="#evidence">Evidence</a
+          ><a href="#method">Model notes</a>
+        </nav>
+      </div>
+    </header>
+    <main id="experiment">
+      <div class="intro">
+        <div>
+          <div class="eyebrow"><i></i> WINTER PREPAREDNESS · FOR LEARNERS AND EDUCATORS</div>
+          <h1>Who gets the spare seat?</h1>
+          <p id="intro-copy"></p>
+        </div>
+        <div class="intro-actions">
+          <button id="configure" aria-expanded="false" aria-controls="settings">
+            Configure experiment</button
+          ><button type="button" id="restore">Restore original example</button>
+        </div>
+      </div>
+      <form id="settings" hidden>
+        <h2>Experiment settings</h2>
+        <p>
+          Place each room before the storm. Both plans share the same weather
+          and demand.
+        </p>
+        <div id="fields"></div>
+        <button class="primary">Apply and compare</button>
+        <button type="button" id="cancel">Cancel</button>
+      </form>
+      <p id="status" role="status" class="sr"></p>
+      <noscript>Enable JavaScript to run the local simulation engine.</noscript>
+      <section aria-label="Synchronized town views">
+        <div class="rule-panel">
+          <div>
+            <h2>Access rule</h2>
+            <p id="rule-description"></p>
+          </div>
+          <div class="rule-inputs">
+            <fieldset id="access">
+              <legend class="sr">Access rule for both plans</legend>
+              <label
+                ><input type="radio" name="access" value="local" checked />Local
+                only</label
+              >
+              <label
+                ><input type="radio" name="access" value="shared" />Allow one
+                trip</label
+              >
+            </fieldset>
+            <label class="demand-pick"
+              >Demand
+              <select id="quick-demand" aria-label="Town demand">
+                <option value="100">Standard · 100%</option>
+                <option value="150">High · 150%</option>
+              </select></label
+            >
+          </div>
+        </div>
+        <section class="outcome" aria-labelledby="outcome-title">
+          <div class="conclusion">
+            <h2 id="outcome-title">Six-hour finding</h2>
+            <p id="finding"></p>
+            <p id="rule-effect"></p>
+          </div>
+          <table id="at-a-glance">
+            <caption class="sr">
+              Both plans over the full six hours
+            </caption>
+            <thead>
+              <tr>
+                <th>Full storm</th>
+                <th>Plan A</th>
+                <th>Plan B</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+        <fieldset id="map-choice">
+          <legend class="sr">Visible town at the shared hour</legend>
+          <label
+            ><input type="radio" name="map-choice" value="a" />View town
+            A</label
+          >
+          <label
+            ><input type="radio" name="map-choice" value="b" checked />View town
+            B</label
+          >
+        </fieldset>
+        <div id="views" data-map="b"></div>
+        <div class="legend">
+          <span><i></i> Local seat used</span><span><i></i> Idle seat</span
+          ><span class="visitor-key"><i></i> Visitor seat used</span
+          ><span>Select a centre to inspect its seats</span>
+        </div>
+        <div class="transport">
+          <div class="clock">
+            <small>SHARED CLOCK</small><strong id="hour"></strong
+            ><span id="conditions"></span>
+          </div>
+          <button class="primary" id="play">Play storm</button>
+          <div class="scrub">
+            <label class="sr" for="seek">Simulation hour</label
+            ><input id="seek" type="range" min="1" step="1" />
+            <div class="ticks" aria-hidden="true"></div>
+          </div>
+          <button id="reset">Rewind</button>
+        </div>
+      </section>
+      <section id="evidence">
+        <div class="section-title">
+          <h2>Who gets a place?</h2>
+          <span>District evidence</span>
+        </div>
+        <div class="evidence">
+          <div>
+            <label for="district">Inspect district</label>
+            <select id="district"></select>
+            <p>
+              A met request counts where the resident lives. An occupied seat
+              counts where they spend that hour.
+            </p>
+            <p id="reason"></p>
+            <p id="net"></p>
+          </div>
+          <table id="district-table">
+            <caption>
+              Selected district, current hour
+            </caption>
+            <thead>
+              <tr>
+                <th>Measure</th>
+                <th>Plan A</th>
+                <th>Plan B</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+      <section>
+        <div class="section-title">
+          <h2>Efficiency &amp; fairness</h2>
+          <span>Full storm</span>
+        </div>
+        <p>
+          One request is for one seat for one hour. The same person can make a
+          new request next hour. Efficiency is the share of seats used. For
+          fairness, we compare the share of requests met in each plan’s
+          least-served district. Other definitions of fairness would answer
+          different questions.
+        </p>
+
+        <table id="summary">
+          <caption class="sr">
+            Six-hour town outcomes
+          </caption>
+          <thead>
+            <tr>
+              <th>Six-hour outcome</th>
+              <th>Plan A</th>
+              <th>Plan B</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+      <details id="placements">
+        <summary>Compare all six room placements</summary>
+        <p>
+          A placement is on the Pareto frontier when no other placement does at
+          least as well on both measures and strictly better on one. Tied
+          placements can share a point. Choose a placement to try it in either
+          town.
+        </p>
+        <div class="explorer">
+          <figure>
+            <figcaption>Lowest district coverage ↑</figcaption>
+            <div class="plot-box">
+              <div
+                id="plot"
+                aria-label="Placement comparison"
+                role="group"
+              ></div>
+            </div>
+            <div class="x-label">Capacity used →</div>
+            <small
+              >Filled points are on the frontier. A number marks tied
+              placements.</small
+            >
+          </figure>
+          <div class="point-inspector">
+            <label for="candidate">Inspect placement</label
+            ><select id="candidate"></select>
+            <p id="point-detail" aria-live="polite"></p>
+            <p id="assignment"></p>
+            <button id="use-a">Use for A</button>
+            <button id="use-b">Use for B</button>
+          </div>
+        </div>
+        <table id="frontier">
+          <caption>
+            Each placement under the current storm and access rule
+          </caption>
+          <thead>
+            <tr>
+              <th>Rooms placed</th>
+              <th>Capacity used</th>
+              <th>Lowest coverage</th>
+              <th>On frontier?</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </details>
+      <details id="method">
+        <summary>Model notes, assumptions &amp; credits</summary>
+        <p>
+          One place-hour is one place for one hour. Local requests are filled
+          first. Shared access then allows one unmet Millbank request per hour
+          to use an empty place in High Fell. The trip fits within that hour.
+          Quay has no route. Unused places and unmet requests expire each hour.
+          All weather, demand and building capacities are fictional. Hourly
+          requests are rounded separately in each district after scaling demand.
+        </p>
+        <p>
+          Efficiency divides total served by available place-hours. Fairness
+          uses the lowest district ratio of served to requested place-hours over
+          the whole storm. Districts with no requests are excluded. An undefined
+          ratio appears as n/a.
+        </p>
+        <p>
+          Student contributions include the parallel-town concept, the
+          prediction about Quay and the efficiency-first walkthrough. Codex
+          authored the implementation, generated town artwork and automated
+          checks. All example data are invented.
+        </p>
+      </details>
+    </main>
+    <footer>
+      <span>❄︎ &nbsp; Whiteout</span> Fictional educational simulation
+    </footer>
+    <script type="module" src="src/browser.mjs"></script>
+  </body>
+</html>
