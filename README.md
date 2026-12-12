@@ -1,5 +1,7 @@
 # Whiteout
 
+**[Open the Whiteout simulator](https://asersaied09-alt.github.io/whiteout-winterfest/)**
+
 **Where should two warming rooms go before a snowstorm?** I wanted to let people try two answers in the same fictional town and see exactly who gains a seat. In Whiteout you can run the storm twice, change one travel rule and watch the answer change.
 
 ![Two winter towns at hour three, with a traveller reaching High Fell in Plan B](qa/evidence/release-desktop.png)
